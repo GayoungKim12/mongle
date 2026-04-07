@@ -45,7 +45,6 @@ export default function EssayCard({ title, body, badge, imageUrl }: EssayCardPro
         <h4 className="font-cute text-[18px] text-[#4A3C41] mb-2">{title}</h4>
         <p className="text-[13px] leading-[1.6] text-text-sub">{body}</p>
 
-        {/* Corner decorations */}
         <span
           aria-hidden
           className="absolute bottom-3 right-4 text-accent-pink opacity-55"

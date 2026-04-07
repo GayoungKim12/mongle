@@ -5,11 +5,11 @@ import Image from 'next/image'
 import { IconHeadphones, IconVideo, IconSparkle } from '@/components/ui/Icons'
 
 export interface MediaItem {
-  title:      string
-  reason:     string
-  badge?:     string
+  title:       string
+  reason:      string
+  badge?:      string
   badgeColor?: string
-  imageUrl?:  string
+  imageUrl?:   string
 }
 
 interface MediaSectionProps {
@@ -64,7 +64,7 @@ export default function MediaSection({ type, items }: MediaSectionProps) {
             )}
             {item.imageUrl && (
               <div className="relative w-full h-[80px] rounded-[12px] overflow-hidden mb-2.5">
-                <Image src={item.imageUrl} alt={item.title} fill className="object-cover" sizes="145px"/>
+                <Image src={item.imageUrl} alt={item.title} fill className="object-cover" sizes="145px" />
               </div>
             )}
             <h5 className="text-[13px] font-bold text-text-main mb-1 leading-tight">{item.title}</h5>

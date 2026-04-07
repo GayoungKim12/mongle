@@ -3,9 +3,9 @@
 import { useState } from 'react'
 
 interface TodoItem {
-  id:        number
-  text:      string
-  done:      boolean
+  id:   number
+  text: string
+  done: boolean
 }
 
 interface TodoListProps {
@@ -13,8 +13,8 @@ interface TodoListProps {
 }
 
 const DEFAULT_ITEMS: TodoItem[] = [
-  { id: 1, text: '퇴근 길에 좋아하는 디저트 사가기',     done: false },
-  { id: 2, text: '따뜻한 물로 15분 이상 샤워하기',       done: true },
+  { id: 1, text: '퇴근 길에 좋아하는 디저트 사가기', done: false },
+  { id: 2, text: '따뜻한 물로 15분 이상 샤워하기',   done: true  },
 ]
 
 export default function TodoList({ initialItems = DEFAULT_ITEMS }: TodoListProps) {
@@ -38,8 +38,8 @@ export default function TodoList({ initialItems = DEFAULT_ITEMS }: TodoListProps
             <span
               className="w-[18px] h-[18px] rounded-[5px] border-2 flex-shrink-0 transition-all"
               style={{
-                borderColor:      'var(--accent-purple)',
-                backgroundColor:  item.done ? 'var(--accent-purple)' : 'transparent',
+                borderColor:     'var(--accent-purple)',
+                backgroundColor: item.done ? 'var(--accent-purple)' : 'transparent',
               }}
             />
             <span className={item.done ? 'line-through text-text-sub' : ''}>

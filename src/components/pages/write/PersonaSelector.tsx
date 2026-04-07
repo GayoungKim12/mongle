@@ -6,6 +6,7 @@ import {
   type PersonaId,
   type PersonaCategory,
 } from '@/store/emotionStore'
+import { PERSONA_IMAGE_SOURCE } from '@/constants/persona/images'
 import Image from "next/image";
 
 /* ── 카테고리 탭 ──────────────────────────────────────────── */
@@ -42,14 +43,14 @@ type PersonaCard = IconCard | MbtiCard
 
 const CATEGORY_MAP: Record<PersonaCategory, PersonaCard[]> = {
   family: [
-    { type: 'icon', id: 'mom', imageSrc: "/images/엄마.png",  label: '다정한 엄마', accent: '#ECAEBB' },
-    { type: 'icon', id: 'dad', imageSrc: "/images/아빠.png",  label: '든든한 아빠', accent: '#ECAEBB' },
+    { type: 'icon', id: 'mom', imageSrc: PERSONA_IMAGE_SOURCE.mom,            label: '다정한 엄마',    accent: '#ECAEBB' },
+    { type: 'icon', id: 'dad', imageSrc: PERSONA_IMAGE_SOURCE.dad,            label: '든든한 아빠',    accent: '#ECAEBB' },
   ],
   friend: [
-    { type: 'icon', id: 'friend_empathy',  imageSrc: "/images/공감 만렙 친구.png",  label: '공감 만렙 친구',   accent: '#ECAEBB' },
-    { type: 'icon', id: 'friend_bright',   imageSrc: "/images/유쾌한 친구.png",   label: '유쾌한 친구',      accent: '#ECAEBB' },
-    { type: 'icon', id: 'friend_thinker',  imageSrc: "/images/해결사 친구.png",  label: '해결사 친구', accent: '#ECAEBB' },
-    { type: 'icon', id: 'friend_honest',   imageSrc: "/images/팩폭 친구.png",   label: '팩폭 친구',        accent: '#ECAEBB' },
+    { type: 'icon', id: 'friend_empathy',  imageSrc: PERSONA_IMAGE_SOURCE.friend_empathy,  label: '공감 만렙 친구',  accent: '#ECAEBB' },
+    { type: 'icon', id: 'friend_bright',   imageSrc: PERSONA_IMAGE_SOURCE.friend_bright,   label: '유쾌한 친구',     accent: '#ECAEBB' },
+    { type: 'icon', id: 'friend_thinker',  imageSrc: PERSONA_IMAGE_SOURCE.friend_thinker,  label: '해결사 친구',     accent: '#ECAEBB' },
+    { type: 'icon', id: 'friend_honest',   imageSrc: PERSONA_IMAGE_SOURCE.friend_honest,   label: '팩폭 친구',       accent: '#ECAEBB' },
   ],
   // mbti: [
   //   { type: 'mbti', id: 'mbti_nf', badge: 'NF', label: '감성 공감형', sub: '감정을 먼저 들어줘요',    accent: '#ECAEBB' },
@@ -58,21 +59,9 @@ const CATEGORY_MAP: Record<PersonaCategory, PersonaCard[]> = {
   //   { type: 'mbti', id: 'mbti_st', badge: 'ST', label: '직설 해결형', sub: '짧고 명확하게 말해줘요',  accent: '#CDBFE3' },
   // ],
   pet: [
-    { type: 'icon', id: 'dog', imageSrc:"/images/puppy.png", label: '반려견', accent: '#ECAEBB' },
+    { type: 'icon', id: 'dog', imageSrc: PERSONA_IMAGE_SOURCE.dog, label: '반려견', accent: '#ECAEBB' },
   ],
 }
-
-/* ─── Persona map helper ─────────────────────────────────── */
-
-export const PERSONA_IMAGE_SOURCE = {
-  mom: "/images/엄마.png",
-  dad: "/images/아빠.png",
-  friend_empathy: "/images/공감 만렙 친구.png",
-  friend_bright: "/images/유쾌한 친구.png",
-  friend_honest: "/images/팩폭 친구.png",
-  friend_thinker: "/images/해결사 친구.png",
-  dog: "/images/puppy.png",
-} as const
 
 /* ── 카드 컴포넌트 ────────────────────────────────────────── */
 
@@ -98,7 +87,6 @@ function IconPersonaCard({ card, isActive, onClick }: {
         transition={{ duration: 0.3 }}
         className="w-[62px] h-[62px] rounded-full overflow-hidden flex items-center justify-center"
         style={isActive ? {
-          // background: `linear-gradient(140deg, ${card.accent} 0%, #CDBFE3 60%, #B5CBE8 100%)`,
           border: '2.5px solid white',
         } : {
           background: 'rgba(255,255,255,0.55)',
@@ -173,7 +161,6 @@ export default function PersonaSelector() {
 
   const handleCategoryChange = (catId: PersonaCategory) => {
     setPersonaCategory(catId)
-    // 탭 전환 시 해당 카테고리 첫 번째 캐릭터 자동 선택
     const first = CATEGORY_MAP[catId][0]
     setPersona(first.id)
   }
@@ -221,7 +208,7 @@ export default function PersonaSelector() {
           exit={{ opacity: 0, x: -14 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
           className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1"
-          style={{overflow: "visible"}}
+          style={{ overflow: "visible" }}
         >
           {cards.map((card) => {
             const isActive = persona === card.id

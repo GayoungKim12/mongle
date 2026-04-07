@@ -2,12 +2,12 @@
 
 import { motion } from 'framer-motion'
 import { useEmotionStore } from '@/store/emotionStore'
-import {PERSONA_IMAGE_SOURCE} from "@/components/write/PersonaSelector";
+import { PERSONA_IMAGE_SOURCE } from '@/constants/persona/images'
 import Image from "next/image";
 
 export default function AiMessage({ message }: { message: string }) {
   const { persona } = useEmotionStore()
-  const personaImageSrc = PERSONA_IMAGE_SOURCE[persona as keyof typeof PERSONA_IMAGE_SOURCE] ?? PERSONA_IMAGE_SOURCE.mom
+  const personaImageSrc = PERSONA_IMAGE_SOURCE[persona] ?? PERSONA_IMAGE_SOURCE.mom
 
   return (
     <div className="flex gap-3 items-start mt-2 mb-6">
@@ -30,7 +30,6 @@ export default function AiMessage({ message }: { message: string }) {
         className="glass rounded-cloud p-5 relative text-[15px] leading-[1.7] flex-1"
         style={{ boxShadow: 'var(--shadow-soft), var(--shadow-inner)', whiteSpace: 'pre-line' }}
       >
-        {/* Bubble tail */}
         {message}
       </motion.div>
     </div>

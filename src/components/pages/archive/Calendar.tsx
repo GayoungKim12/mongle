@@ -27,7 +27,6 @@ export default function Calendar({
     else setMonth(m => m + 1)
   }
 
-  // Generate days for the visible week (simplified for MVP)
   const visibleDays = Array.from({ length: 7 }, (_, i) => i + 21)
 
   return (
