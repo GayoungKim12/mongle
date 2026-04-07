@@ -2,24 +2,24 @@
 
 import { useCallback, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import StatusBar       from '@/components/layout/StatusBar'
-import CloudLayer      from '@/components/ui/CloudLayer'
+import { AnimatePresence, motion } from 'framer-motion'
+import StatusBar from '@/components/layout/StatusBar'
+import CloudLayer from '@/components/ui/CloudLayer'
 import PersonaSelector from '@/components/pages/write/PersonaSelector'
-import { IconSparkle, CloudButtonBg } from '@/components/ui/Icons'
+import { CloudButtonBg, IconSparkle } from '@/components/ui/Icons'
 import { useEmotionStore } from '@/store/emotionStore'
 
 const MAX_LENGTH = 1000
 
 function getBgTint(length: number) {
-  if (length === 0)   return 'rgba(236,174,187,0.0)'
-  if (length < 100)   return 'rgba(236,174,187,0.06)'
-  if (length < 300)   return 'rgba(205,191,227,0.10)'
-  return                     'rgba(181,203,232,0.14)'
+  if (length === 0) return 'rgba(236,174,187,0.0)'
+  if (length < 100) return 'rgba(236,174,187,0.06)'
+  if (length < 300) return 'rgba(205,191,227,0.10)'
+  return 'rgba(181,203,232,0.14)'
 }
 
 export default function WritePage() {
-  const router        = useRouter()
+  const router = useRouter()
   const { journalText, setJournalText } = useEmotionStore()
   const [isFocused, setIsFocused] = useState(false)
 
@@ -54,7 +54,7 @@ export default function WritePage() {
               key={i}
               style={{
                 display: 'inline-block',
-                width:  i === 2 ? 10 : 7,
+                width: i === 2 ? 10 : 7,
                 height: i === 2 ? 10 : 7,
                 borderRadius: '50%',
                 backgroundColor: c,
@@ -78,7 +78,8 @@ export default function WritePage() {
 
         <PersonaSelector />
 
-        <CloudLayer className={`transition-all duration-300 ${isFocused ? 'shadow-[0_0_0_2px_rgba(205,191,227,0.4),var(--shadow-soft)]' : ''}`}>
+        <CloudLayer
+          className={`px-6 py-5 transition-all duration-300 ${isFocused ? 'shadow-[0_0_0_2px_rgba(205,191,227,0.4),var(--shadow-soft)]' : ''}`}>
           <textarea
             className="w-full h-[250px] sm:h-[280px] text-[16px] leading-[1.7] text-text-main font-sans"
             placeholder={'오늘 하루, 어떤 일이 있었나요?\n정리하지 않아도 괜찮아요.\n생각나는 대로 모두 쏟아내 보세요.'}
@@ -106,7 +107,7 @@ export default function WritePage() {
             >
               <CloudButtonBg className="absolute inset-0 w-full h-full" />
               <span className="relative z-10 flex items-center gap-2 font-cute text-[17px] mt-2"
-                style={{ color: '#8C7A99' }}>
+                    style={{ color: '#8C7A99' }}>
                 내 마음 구름 띄우기
               </span>
             </motion.button>

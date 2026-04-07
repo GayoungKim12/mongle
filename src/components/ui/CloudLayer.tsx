@@ -7,7 +7,7 @@ interface CloudLayerProps {
 
 export default function CloudLayer({ children, className = '' }: CloudLayerProps) {
   return (
-    <div className={`glass rounded-cloud p-5 mb-5 ${className}`}>
+    <div className={`glass rounded-cloud mb-5 ${className}`}>
       {children}
     </div>
   )

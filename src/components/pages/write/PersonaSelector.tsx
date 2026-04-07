@@ -1,13 +1,9 @@
 'use client'
 
-import { motion, AnimatePresence } from 'framer-motion'
-import {
-  useEmotionStore,
-  type PersonaId,
-  type PersonaCategory,
-} from '@/store/emotionStore'
+import { AnimatePresence, motion } from 'framer-motion'
+import { type PersonaCategory, type PersonaId, useEmotionStore } from '@/store/emotionStore'
 import { PERSONA_IMAGE_SOURCE } from '@/constants/persona/images'
-import Image from "next/image";
+import Image from 'next/image'
 
 /* ── 카테고리 탭 ──────────────────────────────────────────── */
 
@@ -15,7 +11,7 @@ const CATEGORIES: { id: PersonaCategory; label: string }[] = [
   { id: 'family', label: '가족' },
   { id: 'friend', label: '친구' },
   // { id: 'mbti',   label: 'MBTI' },
-  { id: 'pet',    label: '반려동물' },
+  { id: 'pet', label: '반려동물' },
 ]
 
 /* ── 카드 데이터 타입 ─────────────────────────────────────── */
@@ -43,14 +39,38 @@ type PersonaCard = IconCard | MbtiCard
 
 const CATEGORY_MAP: Record<PersonaCategory, PersonaCard[]> = {
   family: [
-    { type: 'icon', id: 'mom', imageSrc: PERSONA_IMAGE_SOURCE.mom,            label: '다정한 엄마',    accent: '#ECAEBB' },
-    { type: 'icon', id: 'dad', imageSrc: PERSONA_IMAGE_SOURCE.dad,            label: '든든한 아빠',    accent: '#ECAEBB' },
+    { type: 'icon', id: 'mom', imageSrc: PERSONA_IMAGE_SOURCE.mom, label: '다정한 엄마', accent: '#ECAEBB' },
+    { type: 'icon', id: 'dad', imageSrc: PERSONA_IMAGE_SOURCE.dad, label: '든든한 아빠', accent: '#ECAEBB' },
   ],
   friend: [
-    { type: 'icon', id: 'friend_empathy',  imageSrc: PERSONA_IMAGE_SOURCE.friend_empathy,  label: '공감 만렙 친구',  accent: '#ECAEBB' },
-    { type: 'icon', id: 'friend_bright',   imageSrc: PERSONA_IMAGE_SOURCE.friend_bright,   label: '유쾌한 친구',     accent: '#ECAEBB' },
-    { type: 'icon', id: 'friend_thinker',  imageSrc: PERSONA_IMAGE_SOURCE.friend_thinker,  label: '해결사 친구',     accent: '#ECAEBB' },
-    { type: 'icon', id: 'friend_honest',   imageSrc: PERSONA_IMAGE_SOURCE.friend_honest,   label: '팩폭 친구',       accent: '#ECAEBB' },
+    {
+      type: 'icon',
+      id: 'friend_empathy',
+      imageSrc: PERSONA_IMAGE_SOURCE.friend_empathy,
+      label: '공감 만렙 친구',
+      accent: '#ECAEBB',
+    },
+    {
+      type: 'icon',
+      id: 'friend_bright',
+      imageSrc: PERSONA_IMAGE_SOURCE.friend_bright,
+      label: '유쾌한 친구',
+      accent: '#ECAEBB',
+    },
+    {
+      type: 'icon',
+      id: 'friend_thinker',
+      imageSrc: PERSONA_IMAGE_SOURCE.friend_thinker,
+      label: '해결사 친구',
+      accent: '#ECAEBB',
+    },
+    {
+      type: 'icon',
+      id: 'friend_honest',
+      imageSrc: PERSONA_IMAGE_SOURCE.friend_honest,
+      label: '팩폭 친구',
+      accent: '#ECAEBB',
+    },
   ],
   // mbti: [
   //   { type: 'mbti', id: 'mbti_nf', badge: 'NF', label: '감성 공감형', sub: '감정을 먼저 들어줘요',    accent: '#ECAEBB' },
@@ -87,10 +107,11 @@ function IconPersonaCard({ card, isActive, onClick }: {
         transition={{ duration: 0.3 }}
         className="w-[62px] h-[62px] rounded-full overflow-hidden flex items-center justify-center"
         style={isActive ? {
-          border: '2.5px solid white',
+          background: 'rgba(255,255,255,0.55)',
+          border: '2px solid white',
         } : {
           background: 'rgba(255,255,255,0.55)',
-          border: '1.5px solid rgba(255,255,255,0.88)',
+          border: '2px solid rgba(255,255,255,0.88)',
         }}
       >
         <Image src={card.imageSrc} alt="" width={80} height={80} />
@@ -180,11 +201,11 @@ export default function PersonaSelector() {
               whileTap={{ scale: 0.94 }}
               className="px-3.5 py-1.5 rounded-pill text-[12.5px] whitespace-nowrap transition-colors duration-200"
               style={active ? {
-                background: 'rgba(255,255,255,0.58)',
-                border: '1.5px solid rgba(255,255,255,0.88)',
+                background: 'rgba(255,255,255,0.3)',
+                // border: '1px solid rgba(255,255,255,0.58)',
                 color: 'var(--text-main)',
                 fontWeight: 700,
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 3px 12px rgba(180,160,170,0.12)',
+                boxShadow: 'inset 0.5px 1px 1px rgba(255,255,255,0.7), 1px 1px 6px rgba(180,160,170,0.12)',
                 backdropFilter: 'blur(14px)',
               } : {
                 background: 'transparent',
@@ -208,7 +229,7 @@ export default function PersonaSelector() {
           exit={{ opacity: 0, x: -14 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
           className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1"
-          style={{ overflow: "visible" }}
+          style={{ overflow: 'visible' }}
         >
           {cards.map((card) => {
             const isActive = persona === card.id

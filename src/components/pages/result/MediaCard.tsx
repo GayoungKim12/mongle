@@ -2,24 +2,24 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { IconHeadphones, IconVideo, IconSparkle } from '@/components/ui/Icons'
+import { IconHeadphones, IconSparkle, IconVideo } from '@/components/ui/Icons'
 
 export interface MediaItem {
-  title:       string
-  reason:      string
-  badge?:      string
+  title: string
+  reason: string
+  badge?: string
   badgeColor?: string
-  imageUrl?:   string
+  imageUrl?: string
 }
 
 interface MediaSectionProps {
-  type:  'music' | 'video'
+  type: 'music' | 'video'
   items: [MediaItem, MediaItem]
 }
 
 const SECTION_META = {
-  music: { label: '마음 환기 플레이리스트', Icon: IconHeadphones, delay: 0.9  },
-  video: { label: '잠깐 쉬어갈 영상',       Icon: IconVideo,      delay: 1.1 },
+  music: { label: '마음 환기 플레이리스트', Icon: IconHeadphones, delay: 0.9 },
+  video: { label: '잠깐 쉬어갈 영상', Icon: IconVideo, delay: 1.1 },
 }
 
 export default function MediaSection({ type, items }: MediaSectionProps) {
@@ -49,7 +49,7 @@ export default function MediaSection({ type, items }: MediaSectionProps) {
             whileTap={{ scale: 0.97 }}
             whileHover={{ y: -4 }}
             className="glass min-w-[145px] rounded-media p-3 border border-white relative cursor-pointer"
-            style={{ transition: 'transform 0.25s ease' }}
+            style={{ transition: 'transform 0.25s ease', flex: 1, overflow: 'visible' }}
           >
             {item.badge && (
               <span

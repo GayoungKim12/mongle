@@ -1,8 +1,8 @@
 'use client'
 
-import StatusBar  from '@/components/layout/StatusBar'
-import Calendar   from '@/components/pages/archive/Calendar'
-import TodoList   from '@/components/pages/archive/TodoList'
+import StatusBar from '@/components/layout/StatusBar'
+import Calendar from '@/components/pages/archive/Calendar'
+import TodoList from '@/components/pages/archive/TodoList'
 import CloudLayer from '@/components/ui/CloudLayer'
 
 export default function ArchivePage() {
@@ -17,7 +17,7 @@ export default function ArchivePage() {
           ☁️ 4월 24일의 마음 요약
         </h3>
 
-        <CloudLayer>
+        <CloudLayer className="px-7 py-6">
           <div
             className="pl-4 mb-5 text-[14px] leading-[1.6] text-text-sub"
             style={{ borderLeft: '4px solid var(--accent-blue)' }}

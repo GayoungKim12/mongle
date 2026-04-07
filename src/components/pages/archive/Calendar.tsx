@@ -15,16 +15,20 @@ export default function Calendar({
   selectedDate = 24,
   onSelectDate,
 }: CalendarProps) {
-  const [year, setYear]   = useState(2024)
+  const [year, setYear] = useState(2024)
   const [month, setMonth] = useState(4)
 
   const prevMonth = () => {
-    if (month === 1) { setMonth(12); setYear(y => y - 1) }
-    else setMonth(m => m - 1)
+    if (month === 1) {
+      setMonth(12)
+      setYear(y => y - 1)
+    } else setMonth(m => m - 1)
   }
   const nextMonth = () => {
-    if (month === 12) { setMonth(1); setYear(y => y + 1) }
-    else setMonth(m => m + 1)
+    if (month === 12) {
+      setMonth(1)
+      setYear(y => y + 1)
+    } else setMonth(m => m + 1)
   }
 
   const visibleDays = Array.from({ length: 7 }, (_, i) => i + 21)
@@ -37,14 +41,14 @@ export default function Calendar({
         <button onClick={nextMonth} className="px-1">〉</button>
       </div>
 
-      <div className="glass rounded-cloud p-4">
+      <div className="glass rounded-cloud py-5 px-3.5">
         <div className="grid grid-cols-7 text-center text-[14px] text-text-sub mb-4">
           {WEEKDAYS.map(d => <span key={d}>{d}</span>)}
         </div>
         <div className="grid grid-cols-7 text-center text-[15px] gap-y-3">
           {visibleDays.map((day) => {
-            const isSelected  = day === selectedDate
-            const hasRecord   = recordedDates.includes(day)
+            const isSelected = day === selectedDate
+            const hasRecord = recordedDates.includes(day)
             return (
               <button
                 key={day}
@@ -53,11 +57,11 @@ export default function Calendar({
                 style={
                   isSelected
                     ? {
-                        background: 'var(--accent-purple)',
-                        color: 'white',
-                        fontWeight: 'bold',
-                        boxShadow: '0 4px 10px rgba(205,191,227,0.6)',
-                      }
+                      background: 'var(--accent-purple)',
+                      color: 'white',
+                      fontWeight: 'bold',
+                      boxShadow: '0 4px 10px rgba(205,191,227,0.6)',
+                    }
                     : {}
                 }
               >
