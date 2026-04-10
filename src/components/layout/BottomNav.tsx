@@ -18,7 +18,7 @@ export default function BottomNav() {
       style={{
         position: 'fixed',
         bottom: 0,
-        background: 'linear-gradient(to top, rgba(248,243,246,0.8) 0%, rgba(248,243,246,0))',
+        background: 'linear-gradient(to top, rgba(248,243,246,1) 0%, rgba(248,243,246,0))',
       }}
     >
       {items.map(({ href, Icon, label, size }, i) => {
