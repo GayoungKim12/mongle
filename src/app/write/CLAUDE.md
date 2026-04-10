@@ -27,17 +27,30 @@
 ### UI 구조
 
 ```
-[ 가족 ] [ 친구 ] [ 반려동물 ]    ← 카테고리 탭 (MBTI 미구현, 주석 처리)
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-← scroll →
-[ 캐릭터 카드 ] [ 캐릭터 카드 ] ...
+[ 이름, 관계, 캐릭터 뭐든 괜찮아요 _______ ]  ← 자유 입력 필드 (glass rounded-cloud)
+추천  [ 다정한 엄마 ] [ 든든한 아빠 ] [ 공감 만렙 친구 ] ...  ← 추천 칩 가로 스크롤
 ```
 
-- 카테고리 탭 선택 시 `AnimatePresence` + `x` slide 전환 (`x: 14 → 0 → -14`)
-- 카드 가로 스크롤: `overflow-x-auto no-scrollbar` (native)
-- 선택 카드: `y: -4` lift + spring animation (`stiffness: 380, damping: 18`)
+- 자유 입력 필드: `glass rounded-cloud`, maxLength 40, 텍스트 실시간 반영
+- 추천 칩 탭 시: 입력 필드에 레이블 채움 + store의 `persona` (아바타용) 동시 설정
+- 선택된 칩: pink→purple 그라디언트 배경 + 흰 텍스트
+- 미선택 칩: 반투명 흰 배경 + text-sub
 
 ---
+
+### 추천 칩 목록 (프리셋)
+
+| 레이블 | personaId (아바타용) |
+|--------|---------------------|
+| 다정한 엄마 | `mom` |
+| 든든한 아빠 | `dad` |
+| 공감 만렙 친구 | `friend_empathy` |
+| 유쾌한 친구 | `friend_bright` |
+| 해결사 친구 | `friend_thinker` |
+| 팩폭 친구 | `friend_honest` |
+| 반려견 | `dog` |
+
+> 자유 입력 시 `persona`는 마지막 선택 칩 기준 유지 (기본값: `mom`)
 
 ### Category A — 가족 (Family)
 
@@ -114,15 +127,15 @@ MBTI 카드 디자인:
 | `src/app/write/page.tsx` | 페이지 진입점 (WritePage import만) |
 | `src/components/pages/write/WritePage.tsx` | 페이지 메인 컴포넌트 |
 | `src/components/pages/write/PersonaSelector.tsx` | 카테고리 탭 + 가로 스크롤 카드 UI |
-| `src/store/emotionStore.ts` | `PersonaId`, `PersonaCategory` 타입 + 전역 상태 |
+| `src/store/emotionStore.ts` | `PersonaId`, `PersonaCategory` 타입 + 전역 상태 (`customPersonaText` 포함) |
 | `src/constants/persona/images.ts` | `PERSONA_IMAGE_SOURCE` — 캐릭터 이미지 경로 맵 |
-| `src/lib/personaPrompts.ts` | PersonaId → Claude system prompt 매핑 **(미구현)** |
+| `src/lib/personaPrompts.ts` | `customPersonaText` → AI system prompt 빌더 |
 
 ### 상태 관리 (`src/store/emotionStore.ts`)
 
 ```typescript
 export type PersonaCategory = 'family' | 'friend' | 'pet'
-// 'mbti'는 MBTI 탭 구현 시 추가
+// 'mbti'는 MBTI 탭 구현 시 추가 (현재 미사용, PersonaSelector가 customPersonaText 방식으로 교체됨)
 
 export type PersonaId =
   | 'mom' | 'dad'
@@ -134,9 +147,11 @@ interface EmotionState {
   persona: PersonaId
   personaCategory: PersonaCategory
   journalText: string
+  customPersonaText: string        // 자유 입력 or 추천 칩 선택값 → AI에 전달
   setPersona: (persona: PersonaId) => void
   setPersonaCategory: (category: PersonaCategory) => void
   setJournalText: (text: string) => void
+  setCustomPersonaText: (text: string) => void
   reset: () => void
 }
 ```
