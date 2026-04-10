@@ -20,7 +20,7 @@ function getBgTint(length: number) {
 
 export default function WritePage() {
   const router = useRouter()
-  const { journalText, setJournalText } = useEmotionStore()
+  const { journalText, setJournalText, customPersonaText } = useEmotionStore()
   const [isFocused, setIsFocused] = useState(false)
 
   const handleChange = useCallback(
@@ -94,7 +94,7 @@ export default function WritePage() {
         </CloudLayer>
 
         <AnimatePresence>
-          {journalText.trim().length > 0 && (
+          {journalText.trim().length > 0 && customPersonaText.trim().length > 0 && (
             <motion.button
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}

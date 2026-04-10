@@ -1,259 +1,73 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
-import { type PersonaCategory, type PersonaId, useEmotionStore } from '@/store/emotionStore'
-import { PERSONA_IMAGE_SOURCE } from '@/constants/persona/images'
-import Image from 'next/image'
+import { useRef } from 'react'
+import { motion } from 'framer-motion'
+import { type PersonaId, useEmotionStore } from '@/store/emotionStore'
 
-/* ── 카테고리 탭 ──────────────────────────────────────────── */
-
-const CATEGORIES: { id: PersonaCategory; label: string }[] = [
-  { id: 'family', label: '가족' },
-  { id: 'friend', label: '친구' },
-  // { id: 'mbti',   label: 'MBTI' },
-  { id: 'pet', label: '반려동물' },
+const PRESET_CHIPS: { label: string; personaId: PersonaId }[] = [
+  { label: '다정한 엄마',    personaId: 'mom' },
+  { label: '든든한 아빠',    personaId: 'dad' },
+  { label: '공감 만렙 친구', personaId: 'friend_empathy' },
+  { label: '유쾌한 친구',    personaId: 'friend_bright' },
+  { label: '해결사 친구',    personaId: 'friend_thinker' },
+  { label: '팩폭 친구',      personaId: 'friend_honest' },
+  { label: '반려견',         personaId: 'dog' },
 ]
 
-/* ── 카드 데이터 타입 ─────────────────────────────────────── */
-
-type IconCard = {
-  type: 'icon'
-  id: PersonaId
-  imageSrc: string
-  label: string
-  accent: string
-}
-
-type MbtiCard = {
-  type: 'mbti'
-  id: PersonaId
-  badge: string
-  label: string
-  sub: string
-  accent: string
-}
-
-type PersonaCard = IconCard | MbtiCard
-
-/* ── 카테고리별 카드 정의 ─────────────────────────────────── */
-
-const CATEGORY_MAP: Record<PersonaCategory, PersonaCard[]> = {
-  family: [
-    { type: 'icon', id: 'mom', imageSrc: PERSONA_IMAGE_SOURCE.mom, label: '다정한 엄마', accent: '#ECAEBB' },
-    { type: 'icon', id: 'dad', imageSrc: PERSONA_IMAGE_SOURCE.dad, label: '든든한 아빠', accent: '#ECAEBB' },
-  ],
-  friend: [
-    {
-      type: 'icon',
-      id: 'friend_empathy',
-      imageSrc: PERSONA_IMAGE_SOURCE.friend_empathy,
-      label: '공감 만렙 친구',
-      accent: '#ECAEBB',
-    },
-    {
-      type: 'icon',
-      id: 'friend_bright',
-      imageSrc: PERSONA_IMAGE_SOURCE.friend_bright,
-      label: '유쾌한 친구',
-      accent: '#ECAEBB',
-    },
-    {
-      type: 'icon',
-      id: 'friend_thinker',
-      imageSrc: PERSONA_IMAGE_SOURCE.friend_thinker,
-      label: '해결사 친구',
-      accent: '#ECAEBB',
-    },
-    {
-      type: 'icon',
-      id: 'friend_honest',
-      imageSrc: PERSONA_IMAGE_SOURCE.friend_honest,
-      label: '팩폭 친구',
-      accent: '#ECAEBB',
-    },
-  ],
-  // mbti: [
-  //   { type: 'mbti', id: 'mbti_nf', badge: 'NF', label: '감성 공감형', sub: '감정을 먼저 들어줘요',    accent: '#ECAEBB' },
-  //   { type: 'mbti', id: 'mbti_nt', badge: 'NT', label: '논리 분석형', sub: '상황을 냉정하게 짚어줘요', accent: '#B5CBE8' },
-  //   { type: 'mbti', id: 'mbti_sf', badge: 'SF', label: '현실 배려형', sub: '따뜻하고 실질적이에요',   accent: '#B5E0C8' },
-  //   { type: 'mbti', id: 'mbti_st', badge: 'ST', label: '직설 해결형', sub: '짧고 명확하게 말해줘요',  accent: '#CDBFE3' },
-  // ],
-  pet: [
-    { type: 'icon', id: 'dog', imageSrc: PERSONA_IMAGE_SOURCE.dog, label: '반려견', accent: '#ECAEBB' },
-  ],
-}
-
-/* ── 카드 컴포넌트 ────────────────────────────────────────── */
-
-function IconPersonaCard({ card, isActive, onClick }: {
-  card: IconCard
-  isActive: boolean
-  onClick: () => void
-}) {
-  return (
-    <motion.button
-      onClick={onClick}
-      whileTap={{ scale: 0.88 }}
-      animate={{ y: isActive ? -4 : 0 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 18 }}
-      className="flex flex-col items-center gap-1.5 min-w-[72px]"
-    >
-      <motion.span
-        animate={isActive ? {
-          boxShadow: `0 10px 24px ${card.accent}99, 0 0 0 3px rgba(255,255,255,0.95)`,
-        } : {
-          boxShadow: '0 4px 10px rgba(0,0,0,0.05), 0 0 0 0px rgba(255,255,255,0)',
-        }}
-        transition={{ duration: 0.3 }}
-        className="w-[62px] h-[62px] rounded-full overflow-hidden flex items-center justify-center"
-        style={isActive ? {
-          background: 'rgba(255,255,255,0.55)',
-          border: '2px solid white',
-        } : {
-          background: 'rgba(255,255,255,0.55)',
-          border: '2px solid rgba(255,255,255,0.88)',
-        }}
-      >
-        <Image src={card.imageSrc} alt="" width={80} height={80} />
-      </motion.span>
-      <span
-        className="text-[11px] text-center leading-[1.3] max-w-[70px]"
-        style={{ color: isActive ? 'var(--text-main)' : 'var(--text-sub)', fontWeight: isActive ? 700 : 400 }}
-      >
-        {card.label}
-      </span>
-    </motion.button>
-  )
-}
-
-function MbtiPersonaCard({ card, isActive, onClick }: {
-  card: MbtiCard
-  isActive: boolean
-  onClick: () => void
-}) {
-  return (
-    <motion.button
-      onClick={onClick}
-      whileTap={{ scale: 0.88 }}
-      animate={{ y: isActive ? -4 : 0 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 18 }}
-      className="flex flex-col items-center gap-1.5 min-w-[80px]"
-    >
-      <motion.span
-        animate={isActive ? {
-          boxShadow: `0 10px 24px ${card.accent}99, 0 0 0 3px rgba(255,255,255,0.95)`,
-        } : {
-          boxShadow: '0 4px 10px rgba(0,0,0,0.05), 0 0 0 0px rgba(255,255,255,0)',
-        }}
-        transition={{ duration: 0.3 }}
-        className="w-[62px] h-[62px] rounded-[20px] flex flex-col items-center justify-center"
-        style={isActive ? {
-          background: `linear-gradient(140deg, ${card.accent} 0%, #CDBFE3 100%)`,
-          border: '2.5px solid white',
-        } : {
-          background: 'rgba(255,255,255,0.55)',
-          border: '1.5px solid rgba(255,255,255,0.88)',
-        }}
-      >
-        <span
-          className="font-bold text-[22px] leading-none"
-          style={{ color: isActive ? 'white' : 'var(--text-sub)' }}
-        >
-          {card.badge}
-        </span>
-      </motion.span>
-      <span
-        className="text-[11px] text-center leading-[1.3]"
-        style={{ color: isActive ? 'var(--text-main)' : 'var(--text-sub)', fontWeight: isActive ? 700 : 400 }}
-      >
-        {card.label}
-      </span>
-      <span className="text-[10px] text-center leading-[1.3] max-w-[78px]" style={{ color: 'var(--text-sub)' }}>
-        {card.sub}
-      </span>
-    </motion.button>
-  )
-}
-
-/* ── 메인 컴포넌트 ────────────────────────────────────────── */
-
 export default function PersonaSelector() {
-  const { persona, personaCategory, setPersona, setPersonaCategory } = useEmotionStore()
+  const { customPersonaText, setCustomPersonaText, setPersona } = useEmotionStore()
+  const inputRef = useRef<HTMLInputElement>(null)
 
-  const handleCategoryChange = (catId: PersonaCategory) => {
-    setPersonaCategory(catId)
-    const first = CATEGORY_MAP[catId][0]
-    setPersona(first.id)
+  const handleChipClick = (chip: typeof PRESET_CHIPS[0]) => {
+    setCustomPersonaText(chip.label)
+    setPersona(chip.personaId)
+    inputRef.current?.focus()
   }
-
-  const cards = CATEGORY_MAP[personaCategory]
 
   return (
     <div className="mb-5">
-      {/* 카테고리 탭 */}
-      <div className="flex gap-2 mb-4 overflow-x-auto no-scrollbar">
-        {CATEGORIES.map(({ id, label }) => {
-          const active = personaCategory === id
+      {/* 자유 입력 필드 */}
+      <div
+        className="glass rounded-cloud px-5 py-4 mb-3"
+        onClick={() => inputRef.current?.focus()}
+      >
+        <input
+          ref={inputRef}
+          type="text"
+          className="w-full text-[15px] leading-[1.6] text-text-main bg-transparent outline-none"
+          placeholder="이름, 관계, 캐릭터 뭐든 괜찮아요"
+          value={customPersonaText}
+          onChange={(e) => setCustomPersonaText(e.target.value)}
+          maxLength={40}
+        />
+      </div>
+
+      {/* 추천 칩 */}
+      <p className="text-[11px] text-text-sub mb-2 ml-1">추천</p>
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        {PRESET_CHIPS.map((chip) => {
+          const active = customPersonaText === chip.label
           return (
             <motion.button
-              key={id}
-              onClick={() => handleCategoryChange(id)}
-              whileTap={{ scale: 0.94 }}
-              className="px-3.5 py-1.5 rounded-pill text-[12.5px] whitespace-nowrap transition-colors duration-200"
+              key={chip.personaId}
+              whileTap={{ scale: 0.93 }}
+              onClick={() => handleChipClick(chip)}
+              className="px-3.5 py-1.5 rounded-pill text-[12.5px] whitespace-nowrap flex-shrink-0"
               style={active ? {
-                background: 'rgba(255,255,255,0.3)',
-                // border: '1px solid rgba(255,255,255,0.58)',
-                color: 'var(--text-main)',
-                fontWeight: 700,
-                boxShadow: 'inset 0.5px 1px 1px rgba(255,255,255,0.7), 1px 1px 6px rgba(180,160,170,0.12)',
-                backdropFilter: 'blur(14px)',
+                background: 'linear-gradient(130deg, #ECAEBB, #CDBFE3)',
+                color: 'white',
+                boxShadow: '0 4px 12px rgba(236,174,187,0.4)',
               } : {
-                background: 'transparent',
-                border: '1.5px solid transparent',
+                background: 'rgba(255,255,255,0.55)',
                 color: 'var(--text-sub)',
-                fontWeight: 400,
+                border: '1px solid rgba(255,255,255,0.8)',
               }}
             >
-              {label}
+              {chip.label}
             </motion.button>
           )
         })}
       </div>
-
-      {/* 캐릭터 카드 가로 스크롤 */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={personaCategory}
-          initial={{ opacity: 0, x: 14 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -14 }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
-          className="flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1"
-          style={{ overflow: 'visible' }}
-        >
-          {cards.map((card) => {
-            const isActive = persona === card.id
-            if (card.type === 'mbti') {
-              return (
-                <MbtiPersonaCard
-                  key={card.id}
-                  card={card}
-                  isActive={isActive}
-                  onClick={() => setPersona(card.id)}
-                />
-              )
-            }
-            return (
-              <IconPersonaCard
-                key={card.id}
-                card={card}
-                isActive={isActive}
-                onClick={() => setPersona(card.id)}
-              />
-            )
-          })}
-        </motion.div>
-      </AnimatePresence>
     </div>
   )
 }

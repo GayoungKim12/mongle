@@ -9,22 +9,26 @@ export type PersonaId =
   | 'dog'
 
 interface EmotionState {
-  persona:         PersonaId
-  personaCategory: PersonaCategory
-  journalText:     string
-  setPersona:         (persona: PersonaId)           => void
-  setPersonaCategory: (category: PersonaCategory)    => void
-  setJournalText:     (text: string)                 => void
-  reset:              ()                             => void
+  persona:           PersonaId
+  personaCategory:   PersonaCategory
+  journalText:       string
+  customPersonaText: string
+  setPersona:           (persona: PersonaId)        => void
+  setPersonaCategory:   (category: PersonaCategory) => void
+  setJournalText:       (text: string)              => void
+  setCustomPersonaText: (text: string)              => void
+  reset:                ()                          => void
 }
 
 export const useEmotionStore = create<EmotionState>((set) => ({
-  persona:         'mom',
-  personaCategory: 'family',
-  journalText:     '',
+  persona:           'mom',
+  personaCategory:   'family',
+  journalText:       '',
+  customPersonaText: '',
 
-  setPersona:         (persona)         => set({ persona }),
-  setPersonaCategory: (personaCategory) => set({ personaCategory }),
-  setJournalText:     (journalText)     => set({ journalText }),
-  reset:              ()                => set({ persona: 'mom', personaCategory: 'family', journalText: '' }),
+  setPersona:           (persona)           => set({ persona }),
+  setPersonaCategory:   (personaCategory)   => set({ personaCategory }),
+  setJournalText:       (journalText)       => set({ journalText }),
+  setCustomPersonaText: (customPersonaText) => set({ customPersonaText }),
+  reset:                ()                  => set({ persona: 'mom', personaCategory: 'family', journalText: '', customPersonaText: '' }),
 }))
