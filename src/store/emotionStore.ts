@@ -13,10 +13,12 @@ interface EmotionState {
   personaCategory:   PersonaCategory
   journalText:       string
   customPersonaText: string
+  isCustomPersona:   boolean
   setPersona:           (persona: PersonaId)        => void
   setPersonaCategory:   (category: PersonaCategory) => void
   setJournalText:       (text: string)              => void
   setCustomPersonaText: (text: string)              => void
+  setIsCustomPersona:   (v: boolean)                => void
   reset:                ()                          => void
 }
 
@@ -25,10 +27,12 @@ export const useEmotionStore = create<EmotionState>((set) => ({
   personaCategory:   'family',
   journalText:       '',
   customPersonaText: '',
+  isCustomPersona:   false,
 
   setPersona:           (persona)           => set({ persona }),
   setPersonaCategory:   (personaCategory)   => set({ personaCategory }),
   setJournalText:       (journalText)       => set({ journalText }),
   setCustomPersonaText: (customPersonaText) => set({ customPersonaText }),
-  reset:                ()                  => set({ persona: 'mom', personaCategory: 'family', journalText: '', customPersonaText: '' }),
+  setIsCustomPersona:   (isCustomPersona)   => set({ isCustomPersona }),
+  reset:                ()                  => set({ persona: 'mom', personaCategory: 'family', journalText: '', customPersonaText: '', isCustomPersona: false }),
 }))

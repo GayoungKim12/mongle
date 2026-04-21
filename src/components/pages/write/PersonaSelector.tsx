@@ -15,12 +15,13 @@ const PRESET_CHIPS: { label: string; personaId: PersonaId }[] = [
 ]
 
 export default function PersonaSelector() {
-  const { customPersonaText, setCustomPersonaText, setPersona } = useEmotionStore()
+  const { customPersonaText, setCustomPersonaText, setPersona, setIsCustomPersona } = useEmotionStore()
   const inputRef = useRef<HTMLInputElement>(null)
 
   const handleChipClick = (chip: typeof PRESET_CHIPS[0]) => {
     setCustomPersonaText(chip.label)
     setPersona(chip.personaId)
+    setIsCustomPersona(false)
     inputRef.current?.focus()
   }
 
@@ -37,7 +38,10 @@ export default function PersonaSelector() {
           className="w-full text-[15px] leading-[1.6] text-text-main bg-transparent outline-none"
           placeholder="이름, 관계, 캐릭터 뭐든 괜찮아요"
           value={customPersonaText}
-          onChange={(e) => setCustomPersonaText(e.target.value)}
+          onChange={(e) => {
+            setCustomPersonaText(e.target.value)
+            setIsCustomPersona(true)
+          }}
           maxLength={40}
         />
       </div>
