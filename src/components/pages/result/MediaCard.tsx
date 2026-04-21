@@ -18,18 +18,19 @@ interface MediaSectionProps {
 }
 
 const SECTION_META = {
-  music: { label: '마음 환기 플레이리스트', Icon: IconHeadphones, delay: 0.9 },
-  video: { label: '잠깐 쉬어갈 영상', Icon: IconVideo, delay: 1.1 },
+  music: { label: '마음 환기 플레이리스트', Icon: IconHeadphones },
+  video: { label: '잠깐 쉬어갈 영상', Icon: IconVideo },
 }
 
 export default function MediaSection({ type, items }: MediaSectionProps) {
-  const { label, Icon, delay } = SECTION_META[type]
+  const { label, Icon } = SECTION_META[type]
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: 'easeOut' }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
       className="mb-5"
     >
       <h3 className="font-cute text-[17px] mb-3 ml-1 text-text-main flex items-center gap-2">

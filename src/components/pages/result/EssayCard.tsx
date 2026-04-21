@@ -2,24 +2,27 @@
 
 import { motion } from 'framer-motion'
 import { IconBook, IconSparkle, IconSparkleRound } from '@/components/ui/Icons'
+import { resolveEssayImage } from '@/constants/essayMoods'
 
 interface EssayCardProps {
   title: string
   body: string
   badge?: string
-  imageUrl?: string
+  mood?: string
 }
 
-export default function EssayCard({ title, body, badge, imageUrl }: EssayCardProps) {
+export default function EssayCard({ title, body, badge, mood }: EssayCardProps) {
+  const imageUrl = resolveEssayImage(mood)
   const bg = imageUrl
-    ? `linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.9) 100%), url('${imageUrl}') center/cover`
+    ? `linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.88) 100%), url('${imageUrl}') center/cover`
     : 'linear-gradient(180deg, rgba(236,174,187,0.15) 0%, rgba(255,255,255,0.95) 100%)'
 
   return (
     <motion.div
       initial={{ opacity: 0, filter: 'blur(8px)' }}
-      animate={{ opacity: 1, filter: 'blur(0px)' }}
-      transition={{ duration: 0.9, delay: 0.6, ease: 'easeOut' }}
+      whileInView={{ opacity: 1, filter: 'blur(0px)' }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.9, delay: 0.1, ease: 'easeOut' }}
     >
       <h3 className="font-cute text-[17px] mb-3 ml-1 flex items-center gap-2 text-text-main">
         <IconBook size={18} className="text-accent-purple" />

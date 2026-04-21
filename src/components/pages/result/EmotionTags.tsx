@@ -11,8 +11,9 @@ export default function EmotionTags({ tags }: EmotionTagsProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
     >
       <h3 className="font-cute text-[17px] mb-3 ml-1 flex items-center gap-2 text-text-main">
         <IconCloudOutline size={18} className="text-accent-purple" />
