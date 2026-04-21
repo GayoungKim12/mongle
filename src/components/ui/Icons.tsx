@@ -415,6 +415,15 @@ export function PersonaFriendHonest({ size = 56 }: { size?: number }) {
   )
 }
 
+export function IconHistory({ size = 24, ...p }: P) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...p}>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 7v5l3 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 export function PersonaFriendThinker({ size = 56 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none">
