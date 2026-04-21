@@ -1,15 +1,16 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { IconArchive, IconCloudOutline } from '@/components/ui/Icons'
+import { IconArchive, IconCloudOutline, IconHistory } from '@/components/ui/Icons'
 
 export default function BottomNav() {
   const router = useRouter()
   const pathname = usePathname()
 
   const items = [
-    { href: '/write', Icon: IconCloudOutline, label: '쓰기', size: 26 },
-    { href: '/archive', Icon: IconArchive, label: '기록', size: 24 },
+    { href: '/write',   Icon: IconCloudOutline, label: '쓰기',   size: 26 },
+    { href: '/history', Icon: IconHistory,      label: '위로',   size: 22 },
+    { href: '/archive', Icon: IconArchive,      label: '기록',   size: 24 },
   ] as const
 
   return (
